@@ -352,7 +352,9 @@ export const IB = {
   tiers: 3, // your rate on direct clients, then 10% and 5% of what your direct client's partner earns
   tierPcts: [100, 10, 5],
   tierShares: '100% · 10% · 5%',
-  payout: 'Daily, to your USDT wallet',
+  payout: 'Weekly, every Monday, to your USDT wallet',
+  /** a commission line becomes payable this many days after the closing deal; Monday 00:00 UTC batch, approved by the team */
+  payoutHoldDays: 7,
   minPayout: '$10',
   minPayoutUsd: 10,
   /** a trade earns once it was open this long (settings minTradeSeconds 180) */

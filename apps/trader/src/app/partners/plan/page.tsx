@@ -11,7 +11,7 @@ import { cn } from '@/lib/cn';
 
 export const metadata: Metadata = {
   title: 'Partner plan: every rate, level and rule',
-  description: `The full Kalks partner (IB) plan: commission per lot for forex, metals, oil, indices, crypto and stocks and per options contract at all ${IB_LEVELS.length} levels, how to reach each level, ${IB.tiers} tiers (${IB.tierShares}), what counts, and daily USDT payouts from ${IB.minPayout}.`,
+  description: `The full Kalks partner (IB) plan: commission per lot for forex, metals, oil, indices, crypto and stocks and per options contract at all ${IB_LEVELS.length} levels, how to reach each level, ${IB.tiers} tiers (${IB.tierShares}), what counts, and weekly USDT payouts every Monday from ${IB.minPayout}.`,
   alternates: { canonical: '/partners/plan' },
 };
 
@@ -88,18 +88,18 @@ export default async function PartnerPlanPage() {
   const page = await getPage('partners-plan');
   return (
     <>
-      <PageHero hero={page.hero} compact facts={[`Rates as of ${IB_AS_OF}`, `${IB_LEVELS.length} levels`, `${IB.tiers} tiers`, `Paid daily from ${IB.minPayout}`]} />
+      <PageHero hero={page.hero} compact facts={[`Rates as of ${IB_AS_OF}`, `${IB_LEVELS.length} levels`, `${IB.tiers} tiers`, `Paid weekly from ${IB.minPayout}`]} />
 
       {/* 01 how it works */}
       <section className="s-sec !pt-8" aria-labelledby="hw-title">
         <div className="s-wrap">
-          <Head id="hw-title" index="01" eyebrow="How it works" title={<>From sign-up <span className="s-mute">to a daily payout.</span></>} />
+          <Head id="hw-title" index="01" eyebrow="How it works" title={<>From sign-up <span className="s-mute">to a weekly payout.</span></>} />
           <StepCards
             steps={[
               { t: 'Sign up', d: 'Every Kalks client is a partner. Your link, code and partner dashboard are in the Client Area at once, with no application.' },
               { t: 'Share your link', d: 'Clients who sign up with your link or code stay linked to you for good. Make a campaign link for each channel.' },
               { t: 'Clients trade', d: `Each lot your clients close pays a fixed amount by market and your level; options pay per contract. Sub-partners’ clients pay ${T2}% and ${T3}% more down the tree.` },
-              { t: 'Paid daily', d: `Each day’s commission goes to your USDT wallet in the Client Area, from ${IB.minPayout}. Less than that carries over to the next day.` },
+              { t: 'Paid weekly', d: `Every Monday, commission older than ${IB.payoutHoldDays} days goes to your USDT wallet in the Client Area, from ${IB.minPayout}. Less than that carries over to the next week.` },
             ]}
           />
         </div>
@@ -245,9 +245,9 @@ export default async function PartnerPlanPage() {
             <FactRows
               title="Payouts"
               rows={[
-                ['When', 'Daily: each UTC day’s commission is batched after midnight UTC'],
+                ['When', `Weekly: every Monday, commission on trades closed more than ${IB.payoutHoldDays} days earlier is batched after 00:00 UTC and paid once our team approves it`],
                 ['Where', 'Your USDT wallet in the Client Area'],
-                ['Minimum', `${IB.minPayout}; a smaller balance carries over and is added to the next day`],
+                ['Minimum', `${IB.minPayout}; a smaller balance carries over and is added to the next week`],
                 ['Reversals', 'If a trade is reopened or reversed, its commission is reversed too'],
                 ['CPA and rebates', 'None: commission per lot and per contract only'],
               ]}
@@ -318,7 +318,7 @@ export default async function PartnerPlanPage() {
 
       <Cta
         title={<>Start earning <span className="text-white/70">this week.</span></>}
-        sub={`Sign up and your partner link is ready at once. Up to ${usd(TOP.rates['fx-major'])} per forex lot, ${IB.tiers} tiers deep, paid daily from ${IB.minPayout}.`}
+        sub={`Sign up and your partner link is ready at once. Up to ${usd(TOP.rates['fx-major'])} per forex lot, ${IB.tiers} tiers deep, paid every Monday from ${IB.minPayout}.`}
         primary={{ href: REGISTER_HREF, label: 'Become a partner' }}
         secondary={{ href: '/partners', label: 'Partners overview' }}
       />

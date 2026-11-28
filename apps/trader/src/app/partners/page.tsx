@@ -15,7 +15,7 @@ import { getPage } from '@/content/pages';
 export const metadata: Metadata = {
   title: 'Partners: get paid for the lots your clients trade',
   description:
-    'Every Kalks client is a partner from sign-up. Per-lot commission on forex, metals, oil, indices, crypto and stocks, a fixed amount per options contract, three tiers of referrals, five levels from Bronze to Diamond, daily payouts in USDT. The full rate card is on the page.',
+    'Every Kalks client is a partner from sign-up. Per-lot commission on forex, metals, oil, indices, crypto and stocks, a fixed amount per options contract, three tiers of referrals, five levels from Bronze to Diamond, weekly payouts in USDT every Monday. The full rate card is on the page.',
   alternates: { canonical: '/partners' },
 };
 
@@ -53,7 +53,7 @@ export default async function PartnersPage() {
     <>
       <PageHero
         hero={hero}
-        facts={[`${IB.tiers} tiers deep`, 'Paid daily', `From ${IB.minPayout}`]}
+        facts={[`${IB.tiers} tiers deep`, 'Paid every Monday', `From ${IB.minPayout}`]}
         aside={
           <HeroGlass>
             <div className="s-num text-[56px] text-white">{usd(TOP.rates['fx-major'])}</div>
@@ -80,7 +80,7 @@ export default async function PartnersPage() {
                   { v: usd(TOP.rates['fx-major']), l: 'Per FX major lot', sub: `At ${TOP.name}` },
                   { v: IB.tiers, l: 'Tiers deep', sub: 'Your rate, then 10% and 5% below' },
                   { v: IB_LEVELS.length, l: 'Levels', sub: `${IB_LEVELS[0].name} to ${TOP.name}` },
-                  { v: IB.minPayout, l: 'Minimum payout', sub: 'Daily, to your USDT wallet' },
+                  { v: IB.minPayout, l: 'Minimum payout', sub: IB.payout },
                 ]}
               />
             </div>
@@ -106,7 +106,7 @@ export default async function PartnersPage() {
               { t: 'Share your link', d: 'Your link and code are ready when you sign up, with campaign links and a QR code for each channel.' },
               { t: 'Clients trade', d: 'Earn a fixed amount per lot your clients trade, set by asset class and your level, the same on every account type.' },
               { t: 'Your network grows', d: `Earn on ${IB.tiers} tiers: your rate on direct clients, then 10% and 5% of what the partners below you earn. Pass up to 70% of your rate to sub-partners.` },
-              { t: 'Get paid daily', d: `${IB.payout}, from ${IB.minPayout}. Smaller amounts carry over to the next day.` },
+              { t: 'Get paid weekly', d: `${IB.payout}, for commission older than ${IB.payoutHoldDays} days, from ${IB.minPayout}. Smaller amounts carry over to the next week.` },
             ]}
           />
         </div>
@@ -204,10 +204,10 @@ export default async function PartnersPage() {
             Share your link <span className="text-white/70">this week.</span>
           </>
         }
-        sub={`Sign up and your partner link is ready at once. Earn on ${IB.tiers} tiers, paid daily from ${IB.minPayout}.`}
+        sub={`Sign up and your partner link is ready at once. Earn on ${IB.tiers} tiers, paid every Monday from ${IB.minPayout}.`}
         primary={{ href: REGISTER_HREF, label: 'Become a partner' }}
         secondary={{ href: '/partners/plan', label: 'Read the full plan' }}
-        facts={[`Up to ${usd(TOP.rates['fx-major'])} per FX major lot`, `${IB.tiers} tiers deep`, 'Daily in USDT']}
+        facts={[`Up to ${usd(TOP.rates['fx-major'])} per FX major lot`, `${IB.tiers} tiers deep`, 'Weekly in USDT']}
         image={page.ctaImage}
       />
     </>
