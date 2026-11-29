@@ -441,13 +441,13 @@ export const OPTIONS_RISK =
 
 /** The Android app on the website (served by Caddy from /srv/kalks/downloads on the server). Update on each release. */
 export const ANDROID_APP = {
-  version: '1.1.9',
-  build: 25,
+  version: '1.1.10',
+  build: 26,
   // both are hard links to the latest release on the server (platform repo deploy/publish-app.sh switches them)
   href: '/download/kalks-android.apk',
   hrefUniversal: '/download/kalks-android-universal.apk',
-  sizeMb: 108, // 112,789,296 bytes (one universal APK)
-  sha256: '7f6f6cd04d685902908e49fd57e8341d1d70b8ba5a2bdfe22092da4b83d7185f',
+  sizeMb: 108, // 112,806,500 bytes (one universal APK)
+  sha256: '119ee1e6e8a2399d4043cedf4c76aa2b7e3325d2c4898032747f741738150022',
   minAndroid: 'Android 7.0',
 };
 
