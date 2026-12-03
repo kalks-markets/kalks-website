@@ -7,7 +7,7 @@ import { ACADEMY, ACCOUNTS, ANDROID_APP, DEMO, FUNDING, IB, INSTRUMENTS, LANGUAG
 import { FAQ_GROUPS } from '@/content/faq';
 import { HEROES, type HeroKey } from '@/content/heroes';
 import { BRAND_SUPPORT_EMAIL } from '@/lib/brand';
-import { DEMO_HREF, LOGIN_HREF, REGISTER_HREF, TRADER_URL } from '@/lib/crm';
+import { CRM_URL, DEMO_HREF, LOGIN_HREF, REGISTER_HREF, TRADER_URL } from '@/lib/crm';
 import { HERO_SLOTS, getContent, getImage, mergeFaqGroups, mergeFaqItems, mergeHero, type FaqItem, type HeroCopy, type HeroImage } from '@/lib/content';
 
 /** page key → path. `global` (nav, footer, screenshots) previews on the home page. */
@@ -27,6 +27,7 @@ export const PAGE_PATHS = {
   'platforms-trader': '/platforms/trader',
   'platforms-client-area': '/platforms/client-area',
   'platforms-android': '/platforms/android',
+  'platforms-iphone': '/platforms/iphone',
   'platforms-api': '/platforms/api',
   'copy-trading': '/copy-trading',
   prop: '/prop',
@@ -58,6 +59,7 @@ export const PAGE_LABELS: Record<PageKey, string> = {
   'platforms-trader': 'Platforms: Kalks Trader',
   'platforms-client-area': 'Platforms: Client Area',
   'platforms-android': 'Platforms: Android app',
+  'platforms-iphone': 'Platforms: iPhone',
   'platforms-api': 'Platforms: API & algo',
   'copy-trading': 'Copy trading & PAMM',
   prop: 'Prop challenges',
@@ -83,7 +85,7 @@ const PROP_TOP_SPLIT = PROP[0].split.match(/(\d+%)$/)?.[1] ?? '';
 export const HERO_COPY: Record<HeroPage, HeroCopy> = {
   home: {
     title: 'Asia’s first forex option trading platform.',
-    subtitle: `${LANGUAGES.length} languages · Android app · USDT on TRON and BNB Chain`,
+    subtitle: `${LANGUAGES.length} languages · Android and iPhone · USDT on TRON and BNB Chain`,
     cta: { label: 'Open account', href: REGISTER_HREF },
     image: heroImage('home'),
   },
@@ -172,7 +174,7 @@ export const HERO_COPY: Record<HeroPage, HeroCopy> = {
     eyebrow: 'Platforms',
     title: 'Your screen',
     accent: 'for every market.',
-    subtitle: 'Kalks Trader in your browser and on Android, with the Client Area around it for accounts, money, copy trading, prop and learning.',
+    subtitle: 'Kalks Trader in your browser, on Android and on iPhone, with the Client Area around it for accounts, money, copy trading, prop and learning.',
     cta: { label: 'Open Kalks Trader', href: TRADER_URL },
     cta2: { label: 'Get the app', href: '#mobile' },
     image: heroImage('platforms'),
@@ -181,7 +183,7 @@ export const HERO_COPY: Record<HeroPage, HeroCopy> = {
     eyebrow: 'Kalks Trader',
     title: 'Every instrument',
     accent: 'on one screen.',
-    subtitle: 'A big, quiet chart with the market list beside it and your positions below, for CFDs and options alike. In your browser and on Android, with nothing to install on a computer.',
+    subtitle: 'A big, quiet chart with the market list beside it and your positions below, for CFDs and options alike. In your browser, on Android and on iPhone, with nothing to install on a computer.',
     cta: { label: 'Open Kalks Trader', href: TRADER_URL },
     cta2: { label: 'Try the demo', href: DEMO_HREF },
     image: heroImage('platforms'),
@@ -202,6 +204,15 @@ export const HERO_COPY: Record<HeroPage, HeroCopy> = {
     subtitle: `Kalks Trader, the Client Area and Kalks FX Options in one app, in all ${LANGUAGES.length} languages, with biometric sign-in. Download the APK here; the Play Store listing follows.`,
     cta: { label: 'Download for Android', href: ANDROID_APP.href },
     cta2: { label: 'Open in the browser', href: TRADER_URL },
+    image: heroImage('platforms'),
+  },
+  'platforms-iphone': {
+    eyebrow: 'iPhone',
+    title: 'Kalks on iPhone,',
+    accent: 'from your Home Screen.',
+    subtitle: 'Add Kalks and Kalks Trader to your Home Screen and they open full screen, like an app, with no App Store needed. It works today, in under a minute.',
+    cta: { label: 'Open Kalks in Safari', href: CRM_URL },
+    cta2: { label: 'One-tap install', href: '#one-tap' },
     image: heroImage('platforms'),
   },
   'platforms-api': {
@@ -309,6 +320,7 @@ export const CTA_IMAGE: Partial<Record<HeroPage, HeroKey>> = {
   'platforms-trader': 'platforms',
   'platforms-client-area': 'platforms',
   'platforms-android': 'platforms',
+  'platforms-iphone': 'platforms',
   'platforms-api': 'platforms',
   'copy-trading': 'copy',
   prop: 'prop',

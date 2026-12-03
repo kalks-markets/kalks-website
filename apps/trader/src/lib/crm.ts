@@ -22,3 +22,12 @@ export const MARKET_WS = MARKET_API.replace(/^http/, 'ws') + '/v1/stream';
 
 /** "Try the demo": new visitors sign up first; the Client Area then opens a free demo account in one step. */
 export const DEMO_HREF = REGISTER_HREF;
+
+/**
+ * Kalks on iPhone (no App Store app yet): the Client Area and Kalks Trader are home-screen web apps (manifest, full
+ * screen). The Client Area serves one-tap install profiles (web clip .mobileconfig, unsigned for now, so iOS shows
+ * "Not Verified") and its own Download page with the guide.
+ */
+export const IOS_PROFILE_CLIENT = `${CRM_URL}/ios/profile?app=client`;
+export const IOS_PROFILE_TRADER = `${CRM_URL}/ios/profile?app=trader`;
+export const CRM_DOWNLOAD = `${CRM_URL}/download`;

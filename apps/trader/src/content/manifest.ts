@@ -43,6 +43,7 @@ export function buildManifest(): ManifestEntry[] {
   link(g, 'nav.register', 'Nav: Open account', NAV_COPY.register);
   link(g, 'nav.demo', 'Nav: Try the demo (phone menu)', NAV_COPY.demo);
   text(g, 'nav.android', 'Nav: Android card title', NAV_COPY.android);
+  text(g, 'nav.iphone', 'Nav: iPhone card title', NAV_COPY.iphone);
 
   const f = FOOTER_COPY;
   text(g, 'footer.tagline', 'Footer: tagline', f.tagline);

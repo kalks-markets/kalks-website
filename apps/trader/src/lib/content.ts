@@ -262,7 +262,7 @@ export function mergeHero(c: C, d: HeroCopy): HeroCopy {
 }
 
 /* Navigation and footer (page "global"): nav.<path> (link) · nav.<path>.note · nav.<path>.tag · nav.home · nav.more ·
-   nav.login · nav.register · nav.demo (links) · nav.android · footer.tagline · footer.cta (link) ·
+   nav.login · nav.register · nav.demo (links) · nav.android · nav.iphone · footer.tagline · footer.cta (link) ·
    footer.col.<title>.title · footer.col.<title>.<path> (link) · footer.legal.<path> (link) · footer.risk.title /
    .text · footer.restricted.title / .text · footer.restricted.link (link) */
 
@@ -277,6 +277,8 @@ export type NavCopy = {
   demo: SiteLink;
   /** the Android card at the foot of the "More" panel */
   android: string;
+  /** the iPhone card beside it */
+  iphone: string;
 };
 export type FooterCopy = {
   tagline: string;
@@ -310,6 +312,7 @@ export function mergeNav(c: C, d: NavCopy): NavCopy {
     register: getLink(c, 'nav.register', d.register),
     demo: getLink(c, 'nav.demo', d.demo),
     android: getText(c, 'nav.android', d.android),
+    iphone: getText(c, 'nav.iphone', d.iphone),
   };
 }
 

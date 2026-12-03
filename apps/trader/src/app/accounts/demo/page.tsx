@@ -23,7 +23,7 @@ const REHEARSAL: { t: string; d: string; tone: BentoTone }[] = [
   { t: 'CFDs and options', d: `Practise CFDs on a demo CFD account and options on a demo ${OPTIONS_ACCOUNTS[0].name} account.`, tone: 'glass' },
   { t: 'Your balance, your choice', d: `Pick any starting balance from ${DEMO.balanceRange}.`, tone: 'glass' },
   { t: 'Start again', d: `Refill your balance up to ${DEMO.refillsPerDay} times a day.`, tone: 'cream' },
-  { t: 'Same tools', d: 'Kalks Trader, the option chain, quick trade and the strategy builder, in your browser or on Android.', tone: 'glass' },
+  { t: 'Same tools', d: 'Kalks Trader, the option chain, quick trade and the strategy builder, in your browser, on Android or on iPhone.', tone: 'glass' },
 ];
 
 /** a demo session in Kalks Trader, part by part (pins in % of the screenshot) */

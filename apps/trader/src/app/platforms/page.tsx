@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { HeroGlass, PageHero } from '@/components/site/Heroes';
 import { BentoCard, Btn, Checks, Cta, Head, StatStrip, TextLink } from '@/components/site/ui';
-import { FeatureSplit, Phone, Shot } from '@/components/site/Shot';
+import { FeatureSplit, IPhone, Phone, Shot } from '@/components/site/Shot';
 import { Rise } from '@/components/site/Rise';
 import { DownloadBtn, FaqSection, FeatureGrid } from '@/components/site/platforms/bits';
 import { PSHOTS } from '@/components/site/platforms/shots';
@@ -12,9 +12,9 @@ import { CRM_URL, DEMO_HREF, REGISTER_HREF, TRADER_URL } from '@/lib/crm';
 import { getPage } from '@/content/pages';
 
 export const metadata: Metadata = {
-  title: 'Platforms: Kalks Trader, the Client Area and the Android app',
+  title: 'Platforms: Kalks Trader, the Client Area, Android and iPhone',
   description:
-    'Kalks Trader is a web terminal for CFDs and options: a big chart, 35 indicators, one-click trading, a depth ladder and full chart mode. The Client Area runs everything around it. Also as an Android app.',
+    'Kalks Trader is a web terminal for CFDs and options: a big chart, 35 indicators, one-click trading, a depth ladder and full chart mode. The Client Area runs everything around it. Also as an Android app, and full screen on iPhone from the Home Screen.',
   alternates: { canonical: '/platforms' },
 };
 
@@ -27,7 +27,7 @@ export default async function PlatformsPage() {
     <>
       <PageHero
         hero={hero}
-        facts={[`${TRADER.indicators} indicators`, `${TRADER.timeframes.length} timeframes`, `${LANGUAGES.length} languages`, `Android ${ANDROID_APP.version}`]}
+        facts={[`${TRADER.indicators} indicators`, `${TRADER.timeframes.length} timeframes`, `${LANGUAGES.length} languages`, `Android ${ANDROID_APP.version}`, 'iPhone Home Screen']}
         aside={
           <HeroGlass>
             <div className="text-[13px] font-medium text-white/80">Nothing to install</div>
@@ -66,7 +66,7 @@ export default async function PlatformsPage() {
           <Head
             id="w-title"
             index="02"
-            eyebrow="Four ways in"
+            eyebrow="Five ways in"
             title={
               <>
                 One login, <span className="s-hot">every screen.</span>
@@ -74,7 +74,8 @@ export default async function PlatformsPage() {
             }
             lead="Sign in once with your Kalks account. The same accounts and the same USDT wallet sit behind every one of them."
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* two wide cards over three narrow ones on a wide screen */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:[&>*]:col-span-2 lg:[&>*:nth-child(-n+2)]:col-span-3">
             <BentoCard tone="orange" kicker="Trade" title="Kalks Trader" href="/platforms/trader" text="The terminal: charts, one-click trading, the order ticket and the option chain." className="min-h-[340px]">
               <div className="s-num text-[clamp(56px,5vw,76px)]">{TRADER.indicators}</div>
               <div className="mt-2 text-[13.5px] text-[var(--s-tx2)]">indicators · {TRADER.timeframes.length} timeframes</div>
@@ -87,7 +88,11 @@ export default async function PlatformsPage() {
               <div className="s-num text-[clamp(56px,5vw,76px)]">{ANDROID_APP.sizeMb}</div>
               <div className="mt-2 text-[13.5px] text-[var(--s-tx2)]">MB download · version {ANDROID_APP.version}</div>
             </BentoCard>
-            <BentoCard tone="cream" kicker="Automate" title="API & algo" href="/platforms/api" text="Webhooks, a REST API, a visual strategy builder and backtests, running on our servers." delay={180} className="min-h-[340px]">
+            <BentoCard tone="glass" kicker="On the go" title="Kalks on iPhone" href="/platforms/iphone" text="The Client Area and Kalks Trader on your Home Screen, full screen. No App Store needed." delay={180} className="min-h-[340px]">
+              <div className="s-num text-[clamp(56px,5vw,76px)]">3</div>
+              <div className="mt-2 text-[13.5px] text-[var(--s-tx2)]">taps in Safari · or one-tap install</div>
+            </BentoCard>
+            <BentoCard tone="cream" kicker="Automate" title="API & algo" href="/platforms/api" text="Webhooks, a REST API, a visual strategy builder and backtests, running on our servers." delay={240} className="min-h-[340px]">
               <div className="s-num text-[clamp(56px,5vw,76px)]">24/7</div>
               <div className="mt-2 text-[13.5px] text-[var(--s-tx2)]">deployments · {ALGO.indicatorSeries} indicator series</div>
             </BentoCard>
@@ -205,11 +210,37 @@ export default async function PlatformsPage() {
         </div>
       </section>
 
-      {/* 06 API & algo */}
-      <section className="s-sec" aria-labelledby="api-teaser">
+      {/* 06 iPhone */}
+      <section id="iphone" className="s-sec scroll-mt-20" aria-labelledby="iph-title">
         <div className="s-wrap">
           <FeatureSplit
             index="06"
+            eyebrow="iPhone · Home Screen"
+            title={
+              <span id="iph-title">
+                Kalks <span className="s-hot">on iPhone.</span>
+              </span>
+            }
+            text="Add the Client Area and Kalks Trader to your Home Screen from Safari and they open full screen, like apps. It works today, with no App Store needed; the App Store app is coming."
+            points={<Checks items={['Safari: Share, then Add to Home Screen, then Add', 'Or install both icons in one tap', 'The same account, wallet and prices']} />}
+            action={
+              <div className="flex flex-wrap gap-3">
+                <Btn href="/platforms/iphone">Get Kalks on iPhone</Btn>
+                <Btn href="/platforms/iphone#one-tap" variant="ghost" icon={false}>
+                  One-tap install
+                </Btn>
+              </div>
+            }
+            media={<IPhone shot="traderPhone" />}
+          />
+        </div>
+      </section>
+
+      {/* 07 API & algo */}
+      <section className="s-sec s-band" aria-labelledby="api-teaser">
+        <div className="s-wrap">
+          <FeatureSplit
+            index="07"
             eyebrow="API & algo"
             title={
               <span id="api-teaser">
@@ -232,7 +263,8 @@ export default async function PlatformsPage() {
       </section>
 
       <FaqSection
-        index="07"
+        top
+        index="08"
         title={
           <>
             Platforms, <span className="s-mute">answered.</span>
@@ -250,7 +282,7 @@ export default async function PlatformsPage() {
         sub={`Look around on live prices, or register and practise on ${DEMO.defaultBalance} of demo money.`}
         primary={{ href: TRADER_URL, label: 'Open Kalks Trader' }}
         secondary={{ href: REGISTER_HREF, label: 'Open account' }}
-        facts={[`${TRADER.indicators} indicators`, `${LANGUAGES.length} languages`, `Android ${ANDROID_APP.version}`]}
+        facts={[`${TRADER.indicators} indicators`, `${LANGUAGES.length} languages`, `Android ${ANDROID_APP.version}`, 'iPhone']}
         image={page.ctaImage}
       />
     </>

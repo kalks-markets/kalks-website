@@ -32,12 +32,15 @@ export function PocketTerminal({
   eyebrow,
   sub,
   cta,
+  cta2,
   notes = [],
 }: {
   index?: string;
   eyebrow?: ReactNode;
   sub?: ReactNode;
   cta?: { href: string; label: string };
+  /** a second, quieter button beside it */
+  cta2?: { href: string; label: string };
   /** up to three notification cards, in order */
   notes?: PocketNote[];
 }) {
@@ -73,6 +76,11 @@ export function PocketTerminal({
               <Btn href={cta.href} variant="deep" icon={false}>
                 {cta.label}
               </Btn>
+              {cta2 && (
+                <Btn href={cta2.href} variant="ghost" icon={false}>
+                  {cta2.label}
+                </Btn>
+              )}
             </div>
           )}
         </header>

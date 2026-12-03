@@ -14,7 +14,7 @@ import { getPage } from '@/content/pages';
 
 export const metadata: Metadata = {
   title: 'Kalks Trader: the trading terminal',
-  description: `Kalks Trader runs in your browser and on Android: ${TRADER.chartTypes} chart types, ${TRADER.timeframes.length} timeframes, ${TRADER.indicators} indicators, one-click trading, a depth ladder and the option chain.`,
+  description: `Kalks Trader runs in your browser, on Android and on iPhone: ${TRADER.chartTypes} chart types, ${TRADER.timeframes.length} timeframes, ${TRADER.indicators} indicators, one-click trading, a depth ladder and the option chain.`,
   alternates: { canonical: '/platforms/trader' },
 };
 
@@ -271,9 +271,16 @@ export default async function TraderPage() {
                 The same terminal <span className="s-mute">in your pocket.</span>
               </>
             }
-            text="Kalks Trader on Android and in any phone browser: the chart with your lines, Sell and Buy at the bottom, watchlist, positions and history one tap away."
-            points={<Checks items={['Android app for Kalks Trader and the Client Area', `Translated in full, ${LANGUAGES.length} languages`, 'Sign in once, switch accounts in a tap']} />}
-            action={<Btn href="/platforms/android">Get the Android app</Btn>}
+            text="Kalks Trader on Android, on iPhone from the Home Screen, and in any phone browser: the chart with your lines, Sell and Buy at the bottom, watchlist, positions and history one tap away."
+            points={<Checks items={['Android app for Kalks Trader and the Client Area', 'On iPhone, full screen from the Home Screen', `Translated in full, ${LANGUAGES.length} languages`, 'Sign in once, switch accounts in a tap']} />}
+            action={
+              <div className="flex flex-wrap gap-3">
+                <Btn href="/platforms/android">Get the Android app</Btn>
+                <Btn href="/platforms/iphone" variant="ghost" icon={false}>
+                  Kalks on iPhone
+                </Btn>
+              </div>
+            }
             media={<Phone />}
             flip
           />

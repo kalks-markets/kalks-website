@@ -17,6 +17,7 @@ const PAGES: { path: string; priority: number; freq: MetadataRoute.Sitemap[numbe
   { path: '/platforms/trader', priority: 0.7, freq: 'monthly' },
   { path: '/platforms/client-area', priority: 0.6, freq: 'monthly' },
   { path: '/platforms/android', priority: 0.7, freq: 'monthly' },
+  { path: '/platforms/iphone', priority: 0.7, freq: 'monthly' },
   { path: '/platforms/api', priority: 0.6, freq: 'monthly' },
   { path: '/prop', priority: 0.8, freq: 'monthly' },
   { path: '/copy-trading', priority: 0.7, freq: 'monthly' },

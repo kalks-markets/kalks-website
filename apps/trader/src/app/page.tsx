@@ -186,7 +186,7 @@ export default async function HomePage() {
                 The terminal, <span className="s-mute">part by part.</span>
               </>
             }
-            lead="Our own trading terminal in the browser and on Android. Point at a number to see what each part does."
+            lead="Our own trading terminal in the browser, on Android and on iPhone. Point at a number to see what each part does."
             action={<Btn href="/platforms/trader">Explore Kalks Trader</Btn>}
           />
           <ShotTour shot="traderWorkspace" pins={TRADER_PINS} video={TRADER_VIDEO} />
@@ -197,8 +197,9 @@ export default async function HomePage() {
       <PocketTerminal
         index="06"
         eyebrow="On your phone"
-        sub="Kalks Trader on Android and in any phone browser: the chart with your lines, Sell and Buy at the bottom, watchlist, positions and history one tap away."
+        sub="Kalks Trader on Android, on iPhone from the Home Screen, and in any phone browser: the chart with your lines, Sell and Buy at the bottom, watchlist, positions and history one tap away."
         cta={{ href: '/platforms/android', label: 'Get the Android app' }}
+        cta2={{ href: '/platforms/iphone', label: 'Kalks on iPhone' }}
         notes={POCKET_NOTES}
       />
 

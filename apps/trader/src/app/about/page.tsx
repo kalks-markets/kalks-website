@@ -25,7 +25,7 @@ const PRINCIPLES = [
   { t: 'One wallet for everything', d: 'CFD and Options accounts, prop, copy trading, PAMM and partner earnings sit side by side in the Client Area, all funded from one USDT wallet.' },
   { t: 'Plain language', d: 'Every account states its pricing in one line. Every options ticket ends with a card that says what you pay, the most you can lose and how it settles.' },
   { t: 'Built in-house', d: 'The trading engine, market data and candles, option pricing, Kalks Trader and the Client Area: all our own technology.' },
-  { t: 'Made for every market', d: 'Kalks Trader and the Client Area speak 22 languages, right to left included, and run in any modern browser and on Android.' },
+  { t: 'Made for every market', d: 'Kalks Trader and the Client Area speak 22 languages, right to left included, and run in any modern browser, on Android and on iPhone.' },
 ];
 
 export default async function AboutPage() {

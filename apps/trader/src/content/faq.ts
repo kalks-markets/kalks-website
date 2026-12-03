@@ -188,12 +188,43 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'mobile-app',
         q: 'Is there a mobile app?',
-        a: `Yes, for Android (${ANDROID_APP.minAndroid} or newer): download the APK from the Platforms page. The Play Store listing follows.`,
+        a: `Yes, for Android (${ANDROID_APP.minAndroid} or newer): download the APK from the Platforms page. The Play Store listing follows. On iPhone, add Kalks to your Home Screen from Safari and it opens full screen, like an app.`,
+      },
+      {
+        id: 'iphone',
+        q: 'Can I use Kalks on iPhone?',
+        a: 'Yes, today. Open Kalks in Safari, tap Share, then Add to Home Screen, and the Client Area and Kalks Trader open full screen from their own icons, like apps. Or install both icons in one tap from the Kalks on iPhone page. The App Store app is coming.',
       },
       {
         id: 'languages',
         q: 'Which languages are available?',
         a: 'Kalks Trader and the Client Area are translated into 22 languages, including Arabic, Urdu and Persian (right to left), Hindi, Bengali, Tamil, Chinese, Japanese, Korean and the main European languages.',
+      },
+    ],
+  },
+  {
+    id: 'iphone',
+    title: 'Kalks on iPhone',
+    items: [
+      {
+        id: 'iphone-safe',
+        q: 'Is the one-tap install safe?',
+        a: 'Yes. iPhone shows it as a configuration profile, but all it does is add the Kalks icon to your Home Screen: it changes no settings, installs no certificate and gives no one control of your phone. It says Not Verified because it is not signed yet. Remove it any time in Settings › General › VPN & Device Management, or simply use Add to Home Screen in Safari instead.',
+      },
+      {
+        id: 'iphone-sign-in',
+        q: 'Do I sign in again?',
+        a: 'Yes, once. The Home Screen app keeps its own sign-in, separate from Safari, so sign in the first time you open it and it remembers you after that.',
+      },
+      {
+        id: 'iphone-notifications',
+        q: 'Do I get notifications on iPhone?',
+        a: 'Not yet. Push notifications on iPhone come with the App Store app. Until then, everything else works as in the browser, full screen.',
+      },
+      {
+        id: 'iphone-app-store',
+        q: 'Is there an App Store app?',
+        a: 'The App Store app is coming. Until it is out, the Home Screen app gives you the Client Area and Kalks Trader full screen, with the same account, wallet and prices.',
       },
     ],
   },

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, BookOpen, Building2, ChevronDown, Copy, LifeBuoy, Menu, Network, Smartphone, Users, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Building2, ChevronDown, Copy, LifeBuoy, Menu, Network, Share, Smartphone, Users, X } from 'lucide-react';
 import { Wordmark } from '@/components/brand/Logo';
 import { NAV_COPY } from '@/content/site';
 import { ANDROID_APP, RISK_WARNING } from '@/content/facts';
@@ -121,18 +121,20 @@ export default function Nav({ copy = NAV_COPY }: { copy?: NavCopy }) {
                 </span>
               </Link>
             ))}
-            <Link href="/platforms/android" className="s-isl col-span-2 mt-1 !items-center !bg-[var(--s-orange)] !text-white hover:!bg-[var(--s-orange2)]">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-[var(--s-orange)]">
-                <Smartphone size={18} aria-hidden />
-              </span>
-              <span className="flex flex-col">
-                <b className="text-[14.5px] font-semibold">{copy.android}</b>
-                <small className="text-[12.5px] text-white/80">
-                  Version {ANDROID_APP.version} · {ANDROID_APP.sizeMb} MB
-                </small>
-              </span>
-              <ArrowUpRight size={16} aria-hidden className="ms-auto" />
-            </Link>
+            {/* the apps side by side: Android (APK) and iPhone (Home Screen) */}
+            {[
+              { href: '/platforms/android', icon: <Smartphone size={18} aria-hidden />, t: copy.android, sub: `Version ${ANDROID_APP.version} · ${ANDROID_APP.sizeMb} MB` },
+              { href: '/platforms/iphone', icon: <Share size={18} aria-hidden />, t: copy.iphone, sub: 'Home Screen · no App Store' },
+            ].map((a) => (
+              <Link key={a.href} href={a.href} className="s-isl mt-1 !items-center !bg-[var(--s-orange)] !text-white hover:!bg-[var(--s-orange2)]">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-[var(--s-orange)]">{a.icon}</span>
+                <span className="flex flex-col">
+                  <b className="text-[14.5px] font-semibold">{a.t}</b>
+                  <small className="text-[12.5px] text-white/80">{a.sub}</small>
+                </span>
+                <ArrowUpRight size={16} aria-hidden className="ms-auto shrink-0" />
+              </Link>
+            ))}
           </div>
         )}
       </div>

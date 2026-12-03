@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Share, Smartphone } from 'lucide-react';
 import { Wordmark } from '@/components/brand/Logo';
 import { LanguagePicker } from '@/components/chrome/LanguagePicker';
 import { ThemeSelect } from '@/components/chrome/ThemeToggle';
@@ -13,7 +13,7 @@ import { CRM_URL, TRADER_URL } from '@/lib/crm';
 const plain = (href: string) => href.startsWith('/auth/') || href.startsWith('/download/') || /^(https?:|mailto:)/.test(href);
 
 /**
- * Footer (founder 2026-11-02, after his reference): the wordmark, one line, the Android app as a badge beside the main
+ * Footer (founder 2026-11-02, after his reference): the wordmark, one line, the Android app (and Kalks on iPhone) as badges beside the main
  * button and the support address on the left; the site map in columns on the right; then the risk warning and the
  * restricted regions as full-width small print, the legal links, and the bottom bar with language and theme.
  * `copy` is FOOTER_COPY merged with the content service by the root layout.
@@ -34,6 +34,13 @@ export default function Footer({ copy = FOOTER_COPY }: { copy?: FooterCopy }) {
                     APK · {ANDROID_APP.sizeMb} MB
                   </small>
                   {NAV_COPY.android}
+                </span>
+              </Link>
+              <Link href="/platforms/iphone" className="s-foot-badge">
+                <Share size={20} strokeWidth={1.8} aria-hidden />
+                <span>
+                  <small>Home Screen · Safari</small>
+                  {NAV_COPY.iphone}
                 </span>
               </Link>
               <a href={copy.cta.href} className="s-btn sm">

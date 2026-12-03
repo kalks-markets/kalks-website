@@ -52,6 +52,7 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
       { label: 'Kalks Trader', href: '/platforms/trader' },
       { label: 'Client Area', href: '/platforms/client-area' },
       { label: 'Android app', href: '/platforms/android' },
+      { label: 'iPhone', href: '/platforms/iphone' },
       { label: 'API & algo trading', href: '/platforms/api' },
     ],
   },
@@ -100,6 +101,7 @@ export const NAV_COPY: NavCopy = {
   register: { label: 'Open account', href: REGISTER_HREF },
   demo: { label: 'Try the demo', href: DEMO_HREF },
   android: 'Kalks for Android',
+  iphone: 'Kalks on iPhone',
 };
 
 export const FOOTER_COPY: FooterCopy = {
