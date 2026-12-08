@@ -71,6 +71,10 @@ export const viewport: Viewport = {
   colorScheme: 'light dark',
 };
 
+/* Facebook Pixel (Meta, founder 2026-12-08): the base code in <head>, the no-JavaScript image after the footer. */
+const FB_PIXEL_ID = '2490617645005556';
+const FB_PIXEL = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${FB_PIXEL_ID}');fbq('track','PageView');`;
+
 const ORG_LD = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -104,6 +108,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} suppressHydrationWarning />
         <link rel="preconnect" href="https://api.kalkstrade.com" crossOrigin="anonymous" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} suppressHydrationWarning />
+        {/* Facebook Pixel Code */}
+        <script dangerouslySetInnerHTML={{ __html: FB_PIXEL }} suppressHydrationWarning />
       </head>
       <body suppressHydrationWarning>
         <BrandSprite />
@@ -117,6 +123,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </main>
         </ContentProvider>
         <Footer copy={mergeFooter(global, FOOTER_COPY)} />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img height="1" width="1" style={{ display: 'none' }} alt="" src={`https://www.facebook.com/tr?id=${FB_PIXEL_ID}&ev=PageView&noscript=1`} />
+        </noscript>
         <SmoothScroll />
         <CampaignForwarder />
         <GoogleTranslate />
